@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "47a43ccc-a824-4733-ad68-d69357e2e1d2",
+    "name": "StudentDetailsApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29107702"
+  },
+  "item": [
+    {
+      "name": "Get Student",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// // var jsonBody = JSON.parse(responseBody)\r",
+              "// var jsonBody = pm.response.json();\r",
+              "// console.log(jsonBody)\r",
+              "// // // let id = []\r",
+              "// // // for(i=0;i<jsonData.length;i++){\r",
+              "// // //     id[i]= jsonData[i].id\r",
+              "// // // }\r",
+              "// // // console.log(id)\r",
+              "\r",
+              "// // // pm.environment.set(\"stdIdArrayList\", id);\r",
+              "\r",
+              "console.log(\"Hello Bangladesh!!\")"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var halum = pm.response.json();\r",
+              "console.log(halum)\r",
+              "\r",
+              "let id = []\r",
+              "for(i=0;i<halum.length;i++){\r",
+              "    id[i]= halum[i].id\r",
+              "}\r",
+              "console.log(\"id:\"+id)\r",
+              "\r",
+              "pm.environment.set(\"stdIdArrayList\", id);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{StudentBaseUrl}}/api/studentsDetails",
+          "host": [
+            "{{StudentBaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "bodyData = JSON.parse(responseBody);\r",
+              "\r",
+              "// Store variables\r",
+              "pm.environment.set(\"id\", bodyData.id);\r",
+              "console.log(pm.environment.get(\"id\"));\r",
+              "\r",
+              "pm.collectionVariables.set(\"first_name\", bodyData.first_name);\r",
+              "pm.collectionVariables.set(\"middle_name\", bodyData.middle_name);\r",
+              "pm.collectionVariables.set(\"last_name\", bodyData.last_name);\r",
+              "\r",
+              "console.log(pm.collectionVariables.get(\"first_name\"));\r",
+              "console.log(pm.collectionVariables.get(\"middle_name\"));\r",
+              "console.log(pm.collectionVariables.get(\"last_name\"));\r",
+              "\r",
+              "// Status code test\r",
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "// Response time test\r",
+              "pm.test(\"Response time is less than 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "});\r",
+              "\r",
+              "// // First name validation\r",
+              "// pm.test(\"First name validate\", function(){\r",
+              "//     pm.expect(bodyData.first_name).to.eql(pm.environment.get(\"first_name\"));\r",
+              "// });\r",
+              "\r",
+              "// // Middle name validation\r",
+              "// pm.test(\"Middle name validate\", function(){\r",
+              "//     pm.expect(bodyData.middle_name).to.eql(pm.environment.get(\"middle_name\"));\r",
+              "// });\r",
+              "\r",
+              "// // Last name validation\r",
+              "// pm.test(\"Last name validate\", function(){\r",
+              "//     pm.expect(bodyData.last_name).to.eql(pm.environment.get(\"last_name\"));\r",
+              "// });\r",
+              "[\"first_name\", \"middle_name\", \"last_name\"].forEach(function(field){\r",
+              "    pm.test(field + \" validate\", function(){\r",
+              "        pm.expect(bodyData[field]).to.eql(pm.environment.get(field));\r",
+              "    });\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var firstName = pm.variables.replaceIn('{{$randomFirstName}}');\r",
+              "pm.environment.set(\"first_name\", firstName);\r",
+              "\r",
+              "var middleName = pm.variables.replaceIn('{{$randomFirstName}}');\r",
+              "pm.environment.set(\"middle_name\", middleName);\r",
+              "\r",
+              "var lastName = pm.variables.replaceIn('{{$randomLastName}}');\r",
+              "pm.environment.set(\"last_name\", lastName);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"first_name\": \"{{first_name}}\",\r\n  \"middle_name\": \"{{middle_name}}\",\r\n  \"last_name\": \"{{last_name}}\",\r\n  \"date_of_birth\": \"sample string 5\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{StudentBaseUrl}}/api/studentsDetails",
+          "host": [
+            "{{StudentBaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Specific Student",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{StudentBaseUrl}}/api/studentsDetails/{{id}}",
+          "host": [
+            "{{StudentBaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "studentsDetails",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "StudentBaseUrl",
+      "value": "https://thetestingworldapi.com"
+    },
+    {
+      "key": "first_name",
+      "value": ""
+    },
+    {
+      "key": "middle_name",
+      "value": ""
+    },
+    {
+      "key": "last_name",
+      "value": ""
+    }
+  ]
+}
